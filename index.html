@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Países y banderas</title>
+<meta name="description" content="Juegos de geografía con 197 países: ordena por tamaño, mapa ciego, quién es quién, rutas por fronteras y ¿cuánto cabe?">
+<meta property="og:title" content="Países y banderas"><meta property="og:description" content="Juegos de geografía con 197 países, para jugar solo o por turnos.">
+<meta name="theme-color" content="#1c7788"><link rel="icon" href="icono.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<div id="app"><div class="w port"><h1>Países y banderas</h1><p class="sub" id="carga">Cargando el mundo…</p></div></div>
+<dialog id="d" aria-label="Ficha del país"><div class="fc"><div class="in" id="in"><div class="fa fr" id="fr"></div><div class="fa bk2" id="bk" tabindex="-1"></div></div></div><div class="nv"><button id="pv" aria-label="Anterior">←</button><button id="fp">Dar la vuelta</button><button id="nx" aria-label="Siguiente">→</button><button id="cl">Cerrar</button></div></dialog>
+<dialog id="dm" aria-label="Menú de juegos"><div class="res" id="mm"></div></dialog>
+<dialog id="dr" aria-label="Resultado"><div class="res" id="rs"></div></dialog>
+<script src="nucleo.js"></script><script src="mapa.js"></script><script src="modos.js"></script><script src="factores.js"></script><script src="ranking.js"></script><script src="ordena.js"></script><script src="mapaciego.js"></script><script src="quien.js"></script><script src="ruta.js"></script><script src="fichero.js"></script><script src="cabe.js"></script>
+<script>{const gira=()=>$('in').classList.toggle('t');$('fp').onclick=gira;$('fr').onclick=gira;$('pv').onclick=()=>paso(-1);$('nx').onclick=()=>paso(1);$('cl').onclick=()=>$('d').close();$('d').onclick=e=>{if(e.target==$('d'))$('d').close()};$('d').onkeydown=e=>{if(lista.length>1&&e.key=='ArrowLeft')paso(-1);if(lista.length>1&&e.key=='ArrowRight')paso(1)};
+arranca().catch(e=>{$('carga').textContent='No se han podido cargar los datos. Recarga la página.';console.error(e)})}</script></body></html>
